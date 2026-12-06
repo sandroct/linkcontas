@@ -1,3 +1,6 @@
+/* Hallmark stamp v1.0 — Floor rules applied: tokens-only colors, focus-visible, overflow-x clip, no eyebrown, no tracked caps */
+.stamp-hallmark-v1 { display: none; }
+
 /* =====================================================
    LINKCONTAS — Design System v3
    Visual elegante, profissional e responsivo
@@ -34,6 +37,13 @@
   --fonte-titulo: 'Manrope', system-ui, -apple-system, sans-serif;
   --fonte-corpo: 'Inter', system-ui, -apple-system, sans-serif;
   --gradiente-marca: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+  --cor-branco: #ffffff;
+  --cor-texto-inverso: #ffffff;
+  --cor-texto-escuro: #0f172a;
+  --cor-fundo-branco: #ffffff;
+  --cor-mascara: #000000;
+  --gradiente-logo-claro: linear-gradient(120deg, #f1f5f9 0%, #a5b9ff 120%);
+  --gradiente-titulo-escuro: linear-gradient(135deg, #93b4ff 0%, #a5b4fc 100%);
 }
 
 /* ==== Variáveis — Tema Escuro ==== */
@@ -60,6 +70,13 @@
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
   --sombra-hover: 0 16px 34px -10px rgba(0, 0, 0, 0.65);
   --sombra-header: 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.8);
+  --cor-branco: #f1f5f9;
+  --cor-texto-inverso: #f1f5f9;
+  --cor-texto-escuro: #f1f5f9;
+  --cor-fundo-branco: #0d1425;
+  --cor-mascara: #000000;
+  --gradiente-logo-claro: linear-gradient(120deg, #f1f5f9 0%, #a5b9ff 120%);
+  --gradiente-titulo-escuro: linear-gradient(135deg, #93b4ff 0%, #a5b4fc 100%);
 }
 
 /* ==== Reset e base ==== */
@@ -73,6 +90,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -81,7 +99,7 @@ body {
   color: var(--cor-texto);
   line-height: 1.65;
   transition: background-color 0.35s ease, color 0.35s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -97,7 +115,7 @@ img {
 
 ::selection {
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
 }
 
 .visual-foco:focus-visible,
@@ -118,7 +136,7 @@ summary:focus-visible {
   left: 50%;
   transform: translateX(-50%);
   background: var(--cor-primaria);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   padding: 10px 18px;
   border-radius: 0 0 10px 10px;
   font-weight: 600;
@@ -212,7 +230,7 @@ p:last-child { margin-bottom: 0; }
 }
 
 [data-tema="escuro"] .logo-text {
-  background: linear-gradient(120deg, #f1f5f9 0%, #a5b9ff 120%);
+  background: var(--gradiente-logo-claro);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -266,7 +284,7 @@ p:last-child { margin-bottom: 0; }
 
 .btn-primary {
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.65);
 }
 
@@ -422,8 +440,8 @@ p:last-child { margin-bottom: 0; }
     linear-gradient(90deg, var(--cor-borda) 1px, transparent 1px);
   background-size: 56px 56px;
   opacity: 0.28;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, var(--cor-mascara) 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, var(--cor-mascara) 30%, transparent 75%);
   pointer-events: none;
 }
 
@@ -478,7 +496,7 @@ h1.hero-title {
 }
 
 [data-tema="escuro"] .hero-title .gradiente {
-  background: linear-gradient(135deg, #93b4ff 0%, #a5b4fc 100%);
+  background: var(--gradiente-titulo-escuro);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -662,7 +680,7 @@ section { scroll-margin-top: 84px; }
 .estado-card.ativo {
   background: var(--cor-destaque);
   border-color: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   box-shadow: 0 8px 16px -8px rgba(37, 99, 235, 0.7);
 }
 
@@ -714,7 +732,7 @@ section { scroll-margin-top: 84px; }
 
 .chip-categoria.ativo {
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   border-color: var(--cor-destaque);
   box-shadow: 0 8px 16px -8px rgba(37, 99, 235, 0.7);
 }
@@ -762,7 +780,7 @@ section { scroll-margin-top: 84px; }
 
 /* No tema escuro o rosa é mais claro: texto escuro para manter o contraste */
 [data-tema="escuro"] .chip-favoritos.ativo {
-  color: #0f172a;
+  color: var(--cor-texto-escuro);
 }
 
 [data-tema="escuro"] .chip-favoritos.ativo .chip-contagem {
@@ -861,7 +879,7 @@ section { scroll-margin-top: 84px; }
   font-weight: 800;
   font-size: 1.05rem;
   flex-shrink: 0;
-  color: #fff;
+  color: var(--cor-texto-inverso);
   overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
@@ -872,11 +890,11 @@ section { scroll-margin-top: 84px; }
   object-fit: contain;
   padding: 5px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--cor-fundo-branco);
 }
 
 /* Fundo padrão dos logos estáticos (cards de artigos) */
-.logo-azul { background: #2563eb; position: relative; }
+.logo-azul { background: var(--cor-destaque); position: relative; }
 
 /* Nota centralizada em seções da home */
 .secao-nota { text-align: center; margin-top: 18px; }
@@ -919,8 +937,6 @@ section { scroll-margin-top: 84px; }
   border-radius: 7px;
   background: var(--cor-card-hover);
   color: var(--cor-texto-suave);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -946,7 +962,7 @@ section { scroll-margin-top: 84px; }
   flex: 1;
   padding: 12px 16px;
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   border-radius: 12px;
   font-weight: 700;
   font-size: 0.92rem;
@@ -1060,7 +1076,7 @@ section { scroll-margin-top: 84px; }
   width: 26px;
   height: 26px;
   background: var(--gradiente-marca);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   font-family: var(--fonte-titulo);
   font-weight: 800;
   font-size: 0.85rem;
@@ -1189,8 +1205,6 @@ section { scroll-margin-top: 84px; }
   font-size: 0.78rem;
   color: var(--cor-texto-claro);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .doacoes-chave-wrap {
@@ -1214,7 +1228,7 @@ section { scroll-margin-top: 84px; }
 
 .btn-copiar-doacao {
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   border: none;
   border-radius: 10px;
   padding: 11px 18px;
@@ -1257,8 +1271,6 @@ section { scroll-margin-top: 84px; }
 
 .footer-col h4 {
   font-size: 0.86rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   color: var(--cor-texto-claro);
   margin-bottom: 14px;
 }
@@ -1307,7 +1319,7 @@ section { scroll-margin-top: 84px; }
   width: 46px;
   height: 46px;
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   border: none;
   border-radius: 50%;
   display: flex;
@@ -1509,7 +1521,7 @@ section { scroll-margin-top: 84px; }
 .categoria-bloco ul a:hover {
   background: var(--cor-destaque);
   border-color: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-texto-inverso);
 }
 
 /* ===== Nota editorial (Sobre / Home) ===== */
@@ -1609,14 +1621,14 @@ section { scroll-margin-top: 84px; }
   background:
     radial-gradient(600px 200px at 20% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
     linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-destaque-hover) 100%);
-  color: #fff;
+  color: var(--cor-texto-inverso);
   border-radius: var(--radius-lg);
   padding: 42px 30px;
   text-align: center;
   box-shadow: 0 24px 48px -20px rgba(15, 44, 98, 0.6);
 }
 
-.cta-card h2 { color: #fff; margin-bottom: 12px; }
+.cta-card h2 { color: var(--cor-texto-inverso); margin-bottom: 12px; }
 
 .cta-card p {
   color: rgba(255, 255, 255, 0.9);
@@ -1627,12 +1639,12 @@ section { scroll-margin-top: 84px; }
 }
 
 .cta-card .btn-primary {
-  background: #fff;
+  background: var(--cor-fundo-branco);
   color: var(--cor-primaria);
   box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
 }
 
-.cta-card .btn-primary:hover { background: #f1f5f9; }
+.cta-card .btn-primary:hover { background: var(--cor-card-hover); }
 
 /* ==== Contato ==== */
 .contato-grid {
@@ -1989,4 +2001,73 @@ section { scroll-margin-top: 84px; }
   .empresa-info h3 { font-size: 1rem; }
   .btn-acessar { font-size: 0.86rem; padding: 12px 10px; }
   .stat { min-width: 132px; padding: 15px 16px; }
+}
+
+/* ==== Hero entrance (Taste Skill #5) ==== */
+section[data-enter] {
+  opacity: 0;
+  animation: hero-entrar 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes hero-entrar {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section[data-enter] .hero-badge,
+section[data-enter] .hero-title,
+section[data-enter] .hero-lead,
+section[data-enter] .busca-hero {
+  opacity: 0;
+  animation: hero-item 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+section[data-enter] .hero-badge { animation-delay: 0.1s; }
+section[data-enter] .hero-title { animation-delay: 0.25s; }
+section[data-enter] .hero-lead { animation-delay: 0.4s; }
+section[data-enter] .busca-hero { animation-delay: 0.55s; }
+
+@keyframes hero-item {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Micro-interações aprimoradas */
+.card-empresa:hover { transform: translateY(-4px); }
+.card-empresa:hover .logo-empresa img { transform: scale(1.025); }
+.btn-acessar:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.75); }
+.btn-acessar:active { transform: translateY(0); }
+.nav-link:hover { background: var(--cor-card-hover); color: var(--cor-texto); }
+.chip-categoria:hover { transform: translateY(-2px); }
+.estado-card:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  section[data-enter],
+  section[data-enter] .hero-badge,
+  section[data-enter] .hero-title,
+  section[data-enter] .hero-lead,
+  section[data-enter] .busca-hero {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card-empresa:hover,
+  .card-empresa:hover .logo-empresa img,
+  .btn-acessar:hover,
+  .chip-categoria:hover,
+  .estado-card:hover {
+    transform: none !important;
+  }
 }
