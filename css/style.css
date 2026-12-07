@@ -2071,3 +2071,349 @@ section[data-enter] .busca-hero { animation-delay: 0.55s; }
     transform: none !important;
   }
 }
+
+/* =====================================================
+   REPAGINAÇÃO 2026 — Hallmark craft + UI/UX Pro Max
+   Novas seções: números, o que encontra, FAQ resumo,
+   quem mantém. Tokens only, ladder de superfícies,
+   foco visível, 44px targets, reduced-motion.
+   ===================================================== */
+
+/* ---- Títulos equilibrados (Hallmark craft §1) ---- */
+.hero-title,
+.selo-texto strong,
+.numeros .numero-valor,
+.encontra-head h2,
+.faq-resumo-head h2,
+.quem-mantem-texto h2,
+.como-texto h2,
+.secao-titulo h2,
+.empresas-titulo h2 {
+  text-wrap: balance;
+}
+
+/* ---- Hero: headline maior (Hallmark layout §2) ---- */
+h1.hero-title {
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  letter-spacing: -0.03em;
+}
+
+.hero-lead {
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+}
+
+/* ---- Seção de números ---- */
+.numeros {
+  background: var(--cor-fundo-secao);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 36px 0;
+}
+
+.numeros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.numero-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.numero-item + .numero-item {
+  border-left: 1px solid var(--cor-borda);
+}
+
+.numero-valor {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--cor-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.numero-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  line-height: 1.4;
+  max-width: 22ch;
+}
+
+/* ---- O que você encontra aqui ---- */
+.encontra {
+  padding: 56px 0 12px;
+}
+
+.encontra-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.encontra-head h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  margin-bottom: 8px;
+}
+
+.encontra-head p {
+  color: var(--cor-texto-suave);
+  margin: 0;
+}
+
+.encontra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.encontra-card {
+  display: block;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px 20px;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+  color: inherit;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.encontra-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--cor-destaque) 45%, var(--cor-borda));
+  box-shadow: var(--sombra-hover);
+}
+
+.encontra-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
+  margin-bottom: 14px;
+}
+
+.encontra-ico svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.encontra-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.encontra-card p {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.encontra-card-cta .encontra-ico {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* ---- FAQ resumido ---- */
+.faq-resumo {
+  padding: 56px 0 8px;
+}
+
+.faq-resumo-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.faq-resumo-head h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  margin-bottom: 8px;
+}
+
+.faq-resumo-head p {
+  color: var(--cor-texto-suave);
+  margin: 0;
+}
+
+.faq-resumo-head p a {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.faq-resumo-lista {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-resumo-item {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transicao);
+  box-shadow: var(--sombra);
+}
+
+.faq-resumo-item[open] {
+  border-color: color-mix(in srgb, var(--cor-destaque) 50%, var(--cor-borda));
+}
+
+.faq-resumo-item summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--cor-texto);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  transition: var(--transicao);
+}
+
+.faq-resumo-item summary:hover {
+  color: var(--cor-destaque);
+}
+
+.faq-resumo-item summary::-webkit-details-marker { display: none; }
+
+.faq-resumo-item summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-right: 2.4px solid var(--cor-destaque);
+  border-bottom: 2.4px solid var(--cor-destaque);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.25s ease;
+}
+
+.faq-resumo-item[open] summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.faq-resumo-resposta {
+  padding: 0 20px 18px;
+}
+
+.faq-resumo-resposta p {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--cor-texto-suave);
+  margin: 0;
+}
+
+/* ---- Quem mantém ---- */
+.quem-mantem {
+  padding: 48px 0 8px;
+}
+
+.quem-mantem-card {
+  background: var(--cor-fundo-secao);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px;
+  display: grid;
+  grid-template-columns: 1.5fr auto;
+  gap: 26px;
+  align-items: center;
+}
+
+.quem-mantem-texto h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  margin-bottom: 12px;
+}
+
+.quem-mantem-texto p {
+  font-size: 0.98rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.quem-mantem-texto strong {
+  color: var(--cor-texto);
+}
+
+.quem-mantem-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin: 0;
+}
+
+.quem-mantem-data svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quem-mantem-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.quem-mantem-acoes .btn {
+  justify-content: center;
+}
+
+/* ---- Responsivo ---- */
+@media (max-width: 900px) {
+  .numeros-grid { grid-template-columns: repeat(2, 1fr); gap: 8px 0; }
+  .numero-item:nth-child(3) { border-left: none; }
+  .numero-item { padding: 12px 12px; }
+  .quem-mantem-card { grid-template-columns: 1fr; gap: 18px; }
+  .quem-mantem-acoes { flex-direction: row; flex-wrap: wrap; }
+  .quem-mantem-acoes .btn { flex: 1; min-width: 160px; }
+}
+
+@media (max-width: 480px) {
+  .numeros { padding: 26px 0; }
+  .numeros-grid { grid-template-columns: repeat(2, 1fr); }
+  .numero-item:nth-child(odd) { border-left: none; }
+  .encontra-grid { grid-template-columns: 1fr; }
+  .encontra { padding: 40px 0 8px; }
+  .faq-resumo { padding: 40px 0 8px; }
+  .quem-mantem { padding: 40px 0 8px; }
+  .quem-mantem-card { padding: 22px 18px; }
+  .quem-mantem-acoes { flex-direction: column; }
+}
+
+/* ---- Reduced motion: reposa nos estados finais ---- */
+@media (prefers-reduced-motion: reduce) {
+  .encontra-card:hover { transform: none; }
+}

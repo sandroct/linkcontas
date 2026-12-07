@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=27">
+  <link rel="stylesheet" href="css/style.css?v=28">
   <script type="application/ld+json">
 [
 {
@@ -88,6 +88,47 @@
   ]
 }
 ]
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "pt-BR",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que é o Link Contas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É uma central independente que organiza os links oficiais das empresas de contas de consumo — energia, água, telefone, internet e consultas — para você encontrar o canal certo sem cair em anúncios ou sites falsos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O LinkContas realiza pagamentos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. O site apenas indica o caminho até a página oficial de cada empresa. O pagamento acontece dentro do site da concessionária, com total segurança e sem intermediários."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como saber se um link é oficial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Todos os botões desta página levam diretamente ao endereço oficial da empresa, verificado um a um. Nós não cobramos nada, não pedimos cadastro e não interceptamos nenhum pagamento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O serviço é gratuito?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim, usar o LinkContas é gratuito e não exige cadastro. O projeto se mantém com doações voluntárias e com os anúncios discretos que cobrem os custos de hospedagem."
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -194,6 +235,30 @@
       </div>
     </section>
 
+    <!-- Números reais (dados verificados, não inventados) -->
+    <section class="numeros" aria-label="O LinkContas em números">
+      <div class="container">
+        <div class="numeros-grid">
+          <div class="numero-item">
+            <span class="numero-valor">24</span>
+            <span class="numero-label">concessionárias e operadoras</span>
+          </div>
+          <div class="numero-item">
+            <span class="numero-valor">40</span>
+            <span class="numero-label">guias práticos explicados</span>
+          </div>
+          <div class="numero-item">
+            <span class="numero-valor">5</span>
+            <span class="numero-label">categorias de conta</span>
+          </div>
+          <div class="numero-item">
+            <span class="numero-valor">0</span>
+            <span class="numero-label">cadastros, taxas ou dados pedidos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Filtros rápidos / Estados -->
     <section class="estado-secao" id="estados">
       <h2 class="texto-centro mb-24">Empresas do seu estado</h2>
@@ -213,6 +278,60 @@
         </div>
         <div class="categoria-lista" id="categorias-lista">
           <!-- preenchido por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- O que você encontra aqui -->
+    <section class="encontra" aria-label="O que você encontra no LinkContas">
+      <div class="container">
+        <div class="encontra-head">
+          <h2>O que você encontra aqui</h2>
+          <p>Cinco tipos de conta, um caminho seguro para cada uma.</p>
+        </div>
+        <div class="encontra-grid">
+          <a class="encontra-card" href="index.html#grid-empresas" data-filtro="energia">
+            <span class="encontra-ico encontra-ico-energia">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <h3>Conta de luz</h3>
+            <p>2ª via, pagamento atrasado, contestação e religação nas 10 concessionárias de energia.</p>
+          </a>
+          <a class="encontra-card" href="index.html#grid-empresas" data-filtro="agua">
+            <span class="encontra-ico encontra-ico-agua">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7 6.7 8a7.5 7.5 0 1 0 10.6 0z"/></svg>
+            </span>
+            <h3>Conta de água</h3>
+            <p>Segunda via, negociação de dívida, vazamento e religação nas companhias de saneamento.</p>
+          </a>
+          <a class="encontra-card" href="index.html#grid-empresas" data-filtro="telefone">
+            <span class="encontra-ico encontra-ico-telefone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            </span>
+            <h3>Telefone e celular</h3>
+            <p>Fatura do celular, plano, cancelamento e portabilidade de número entre operadoras.</p>
+          </a>
+          <a class="encontra-card" href="index.html#grid-empresas" data-filtro="internet">
+            <span class="encontra-ico encontra-ico-internet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg>
+            </span>
+            <h3>Internet e TV</h3>
+            <p>Fatura da banda larga, troca de plano, cancelamento sem multa e internet lenta.</p>
+          </a>
+          <a class="encontra-card" href="index.html#grid-empresas" data-filtro="consultas">
+            <span class="encontra-ico encontra-ico-consultas">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <h3>Consultas e dívidas</h3>
+            <p>Consulta de pendências, negociação de dívidas e limpeza de nome no Serasa.</p>
+          </a>
+          <a class="encontra-card encontra-card-cta" href="faq.html">
+            <span class="encontra-ico encontra-ico-cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </span>
+            <h3>Dúvidas frequentes</h3>
+            <p>Onze perguntas respondidas sobre links oficiais, segurança e gratuidade.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -455,6 +574,59 @@
       </div>
     </section>
 
+    <!-- Perguntas frequentes (resumo) -->
+    <section class="faq-resumo" aria-label="Perguntas frequentes">
+      <div class="container">
+        <div class="faq-resumo-head">
+          <h2>Perguntas frequentes</h2>
+          <p>As quatro dúvidas que mais recebemos. Todas as onze estão na <a href="faq.html">página de FAQ</a>.</p>
+        </div>
+        <div class="faq-resumo-lista">
+          <details class="faq-resumo-item">
+            <summary>O que é o Link Contas?</summary>
+            <div class="faq-resumo-resposta">
+              <p>É uma central independente que organiza os links oficiais das empresas de contas de consumo — energia, água, telefone, internet e consultas — para você encontrar o canal certo sem cair em anúncios ou sites falsos.</p>
+            </div>
+          </details>
+          <details class="faq-resumo-item">
+            <summary>O LinkContas realiza pagamentos?</summary>
+            <div class="faq-resumo-resposta">
+              <p>Não. O site apenas indica o caminho até a página oficial de cada empresa. O pagamento acontece dentro do site da concessionária, com total segurança e sem intermediários.</p>
+            </div>
+          </details>
+          <details class="faq-resumo-item">
+            <summary>Como saber se um link é oficial?</summary>
+            <div class="faq-resumo-resposta">
+              <p>Todos os botões desta página levam diretamente ao endereço oficial da empresa, verificado um a um. Nós não cobramos nada, não pedimos cadastro e não interceptamos nenhum pagamento.</p>
+            </div>
+          </details>
+          <details class="faq-resumo-item">
+            <summary>O serviço é gratuito?</summary>
+            <div class="faq-resumo-resposta">
+              <p>Sim, usar o LinkContas é gratuito e não exige cadastro. O projeto se mantém com doações voluntárias e com os anúncios discretos que cobrem os custos de hospedagem.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem mantém (transparência editorial) -->
+    <section class="quem-mantem" aria-label="Quem mantém o LinkContas">
+      <div class="container">
+        <div class="quem-mantem-card">
+          <div class="quem-mantem-texto">
+            <h2>Quem mantém o LinkContas</h2>
+            <p>O Link Contas é um projeto independente mantido pela <strong>Redação LinkContas</strong>, sem vínculo com as empresas listadas. Cada página é escrita a partir de fontes oficiais — ANEEL, ANATEL, ANA, Banco Central e os sites das próprias concessionárias — e traz a data da última verificação no topo.</p>
+            <p class="quem-mantem-data"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Última revisão geral: dezembro de 2026</p>
+          </div>
+          <div class="quem-mantem-acoes">
+            <a class="btn btn-primary" href="sobre.html">Conhecer a metodologia</a>
+            <a class="btn btn-outline" href="contato.html">Falar com a redação</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Doações / Cafézinho -->
     <section class="doacoes" id="doacoes">
       <div class="container doacoes-inner">
@@ -566,6 +738,23 @@
       });
     }
     copiar('pix-chave-doacoes', 'btn-copiar-doacao');
+  })();
+
+  // Cards "O que você encontra aqui": aplicam o filtro de categoria correspondente.
+  // Progressive enhancement: se o chip não existir, o href (#grid-empresas) age sozinho.
+  (function () {
+    var cards = document.querySelectorAll('.encontra-card[data-filtro]');
+    if (!cards.length) return;
+    cards.forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        var filtro = card.getAttribute('data-filtro');
+        var chip = document.querySelector('.chip-categoria[data-categoria="' + filtro + '"]');
+        if (chip) {
+          e.preventDefault();
+          chip.click();
+        }
+      });
+    });
   })();
   </script>
 </body>
