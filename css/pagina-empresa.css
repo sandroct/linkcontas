@@ -784,3 +784,13 @@ h2 svg, h3 svg {
   background: var(--cor-card);
   border-top: 1px solid var(--cor-borda);
 }
+
+/* Logotipos: cabem inteiros no quadro, sem corte */
+.foto-empresa.foto-logo {
+  background: var(--cor-fundo-branco);
+}
+
+.foto-empresa.foto-logo img {
+  object-fit: contain;
+  padding: 24px;
+}
