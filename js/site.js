@@ -127,7 +127,10 @@
   function filtrarEmpresas() {
     return LC.empresas.filter(function (emp) {
       var matchCat = categoriaAtiva === 'todos' || empresaNaCategoria(emp, categoriaAtiva);
-      var matchEst = estadoAtivo === null || (emp.estados && emp.estados.indexOf(estadoAtivo) >= 0);
+      // Empresas nacionais atendem qualquer estado; estaduais só os seus.
+      // (regionais sem lista de estados não aparecem em filtro de estado)
+      var matchEst = estadoAtivo === null || emp.alcance === 'nacional' ||
+        (emp.estados && emp.estados.indexOf(estadoAtivo) >= 0);
       var matchFav = !soFavoritos || ehFavorito(emp.id);
       var alvo = normalizar(emp.nome + ' ' + (emp.descricao || '') + ' ' + (emp.sigla || '') + ' ' + (emp.aliases || []).join(' ') + ' ' + (emp.estados || []).join(' '));
       var matchBusca = !termoBusca || alvo.indexOf(termoBusca) >= 0;
